@@ -4,7 +4,7 @@ public class BasicCamera : MonoBehaviour
 {
 
     [Header("스크립트 추적")]
-    [SerializeField] protected GameObject pivot;
+    [SerializeField] protected Transform pivot;
     [SerializeField] protected bool followTarget = true; //스크립트에 의해 target를 따라가게 할지 여부
     [SerializeField] protected Vector3 ChaseLocation = Vector3.zero;
     [SerializeField] protected Quaternion QuaternionRotation = Quaternion.identity;
@@ -20,7 +20,7 @@ public class BasicCamera : MonoBehaviour
         ChaseTarget(); 
     }
 
-    public virtual void ChangeTarget(GameObject newTarget) //피벗 변경
+    public virtual void ChangeTarget(Transform newTarget) //피벗 변경
     {
         pivot = newTarget;
     }
@@ -51,5 +51,11 @@ public class BasicCamera : MonoBehaviour
     protected void ChangeFollowState(bool newState) //카메라가 스크립트로 피벗을 따라가게 할지 여부
     {
         followTarget = newState;
+    }
+
+    protected void LockCursor(bool lockCursor) //커서 잠금
+    {
+        Cursor.lockState = lockCursor ? CursorLockMode.Locked : CursorLockMode.None;
+        Cursor.visible = !lockCursor;
     }
 }
