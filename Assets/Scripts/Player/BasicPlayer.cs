@@ -28,10 +28,17 @@ public class BasicPlayer : MonoBehaviour
     // Update is called once per frame
     protected virtual void Update()
     {
-        if (movement != null && state.CanAct)
-        {
-            movement.Move();
-        }
+        //if (movement != null && state.CanAct)
+        //{
+            //movement.Move();
+        //}
+    }
+
+    protected virtual void FixedUpdate()
+    {
+        //if (movement == null || !movement.isActiveAndEnabled) return;
+
+        //movement.FixedMove();
     }
 
 }

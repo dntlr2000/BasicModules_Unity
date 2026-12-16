@@ -546,7 +546,7 @@ GameObject:
   - component: {fileID: 437718813}
   - component: {fileID: 437718812}
   - component: {fileID: 437718811}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -835,6 +835,10 @@ GameObject:
   - component: {fileID: 1126104966}
   - component: {fileID: 1126104965}
   - component: {fileID: 1126104969}
+  - component: {fileID: 1126104973}
+  - component: {fileID: 1126104972}
+  - component: {fileID: 1126104971}
+  - component: {fileID: 1126104970}
   m_Layer: 0
   m_Name: TestPivot
   m_TagString: Untagged
@@ -953,6 +957,88 @@ MonoBehaviour:
     m_Bits: 8
   interactionRange: 3
   interactionOrigin: {fileID: 1126104968}
+--- !u!54 &1126104970
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1126104964}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 80
+  m_CollisionDetection: 0
+--- !u!114 &1126104971
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1126104964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01846be5af1c79f4d9ebc992eb6ac5a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FpsMovement
+  moveSpeed: 5
+  originTransform: {fileID: 330585546}
+  minBounds: {x: 0, y: 0, z: 0}
+  maxBounds: {x: 0, y: 0, z: 0}
+  rb: {fileID: 1126104970}
+  dashMultiply: 2
+  acceleration: 20
+  JumpHeight: 3
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 64
+  collider: {fileID: 1126104965}
+--- !u!114 &1126104972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1126104964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a5167e2362810446b12f99f5eae2f22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::State
+  life: 1
+  health: 100
+  canAct: 1
+--- !u!114 &1126104973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1126104964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e888a3cdbc69971418ded7c78a2a6123, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FpsPlayer
+  state: {fileID: 1126104972}
+  movement: {fileID: 1126104971}
+  rb: {fileID: 1126104970}
+  Camera: {fileID: 330585548}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

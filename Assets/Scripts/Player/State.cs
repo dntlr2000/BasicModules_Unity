@@ -10,7 +10,7 @@ public class State : MonoBehaviour
     public int health = 100;
 
     //행동 가능 여부를 판단하는 필드, 각 조건에 대해서는 상속을 받는 클래스에서 구체화 
-    protected bool canAct = true;
+    [SerializeField] protected bool canAct = true;
     public bool CanAct { get { return canAct; }  set { canAct = value; } }
 
     void Start()
